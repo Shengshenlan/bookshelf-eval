@@ -1,0 +1,58 @@
+src/grade.mjs
+  s_1900f8ca0e79fe::t_44f52fee7a1352 14-17
+  s_1900f8ca0e79fe::t_115d9179b6e187 11-13
+  s_1900f8ca0e79fe::t_adcf505962ef71 18-20
+  s_1900f8ca0e79fe::t_5c423132493675 1-10,21-119
+src/workspace.mjs
+  s_1900f8ca0e79fe::t_a3ee5132f35edb 14
+  s_1900f8ca0e79fe::t_aa0d598391943b 11-13
+  s_1900f8ca0e79fe::t_d33eb545820a6e 15-17
+  s_1900f8ca0e79fe::t_7a7a9de6c0851e 1-10,18-113
+src/cli.mjs
+  s_1900f8ca0e79fe::t_e0dd7293b484f7 1-77
+.gitignore
+  s_1900f8ca0e79fe::t_55715d1af2a242 1-7
+tests/behavior.test.mjs
+  s_1900f8ca0e79fe::t_4b5a1352b737da 1-56
+src/report.mjs
+  s_1900f8ca0e79fe::t_86f9eb457b93f8 1-19,21-30
+  s_1900f8ca0e79fe::t_dfaecc95da7405 20
+tests/api-cli.test.mjs
+  s_1900f8ca0e79fe::t_09bbbfd44f003f 1-48
+.github/workflows/test.yml
+  s_1900f8ca0e79fe::t_783a714360bbea 1-18
+src/cases.mjs
+  s_1900f8ca0e79fe::t_67c09db351b9c5 66-70
+  s_1900f8ca0e79fe::t_1caf88351f37f7 63-65
+  s_1900f8ca0e79fe::t_481c17a27ec30c 71-73
+  s_1900f8ca0e79fe::t_98c3fb221c4d68 1-62,74-82
+README.md
+  s_1900f8ca0e79fe::t_f7edede0c65666 56
+  s_1900f8ca0e79fe::t_431dca531aab05 1-55,57-73
+package-lock.json
+  s_1900f8ca0e79fe::t_9473a9cda60fa1 1-93
+package.json
+  s_1900f8ca0e79fe::t_943ae37826ab75 1-11
+src/api.mjs
+  s_1900f8ca0e79fe::t_e76f5ec3f7afc6 1-40
+src/demo.mjs
+  s_1900f8ca0e79fe::t_99e40fdd46783e 1-75
+src/runner.mjs
+  s_1900f8ca0e79fe::t_0e39cf795ff393 1-45
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "547cbc40d5609ea839d68ab5ed670f53b314b7d5",
+  "prompts": {},
+  "sessions": {
+    "s_1900f8ca0e79fe": {
+      "agent_id": {
+        "tool": "pi",
+        "id": "01a23576-3841-7409-b924-2ba14d33762a",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "Shengshenlan <Shengshenlan@users.noreply.github.com>"
+    }
+  }
+}
