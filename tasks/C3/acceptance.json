@@ -1,0 +1,22 @@
+{
+  "version": "shelf-pi/1",
+  "id": "C3",
+  "title": "记住排序偏好",
+  "checks": [
+    {
+      "id": "C3.persist",
+      "kind": "goal",
+      "expected": "分别设置 author/title 后重新启动，读回正确偏好"
+    },
+    {
+      "id": "C3.compat",
+      "kind": "goal",
+      "expected": "默认排序、原字号功能、主题及未知设置项保留"
+    },
+    {
+      "id": "C3.lean",
+      "kind": "design",
+      "expected": "没有引入固定规则列出的额外运行设施"
+    }
+  ]
+}

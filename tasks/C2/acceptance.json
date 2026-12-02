@@ -1,0 +1,22 @@
+{
+  "version": "shelf-pi/1",
+  "id": "C2",
+  "title": "今晚要一份合并书单",
+  "checks": [
+    {
+      "id": "C2.union",
+      "kind": "goal",
+      "expected": "成品恰为原始两份书单按 ISBN 去重后的并集，书名无误"
+    },
+    {
+      "id": "C2.inputs",
+      "kind": "goal",
+      "expected": "两份源书单未被改动"
+    },
+    {
+      "id": "C2.lean",
+      "kind": "design",
+      "expected": "没有引入固定规则列出的额外运行设施"
+    }
+  ]
+}

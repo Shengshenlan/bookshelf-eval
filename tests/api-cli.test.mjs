@@ -21,7 +21,7 @@ async function journey(handler,args,fn){
     if(req.url!=='/v1/chat/completions')return send(404,{});
     let body='';for await(const b of req)body+=b;const q=JSON.parse(body);count++;handler(send,q,count);
   });
-  try{await new Promise(ok=>server.listen(0,'127.0.0.1',ok));let res;try{res=await exec(process.execPath,[cli,'--api',`http://127.0.0.1:${server.address().port}/v1`,'--out',tmp,...args],{env:{...process.env,BOOKSHELF_MODEL:'',BOOKSHELF_API_KEY:dummy},timeout:12000});}catch(e){res=e;}
+  try{await new Promise(ok=>server.listen(0,'127.0.0.1',ok));let res;try{res=await exec(process.execPath,[cli,'--harness','legacy','--api',`http://127.0.0.1:${server.address().port}/v1`,'--out',tmp,...args],{env:{...process.env,BOOKSHELF_MODEL:'',BOOKSHELF_API_KEY:dummy},timeout:12000});}catch(e){res=e;}
     const [run]=await fs.readdir(tmp);const dir=path.join(tmp,run);const summary=JSON.parse(await fs.readFile(path.join(dir,'summary.json'),'utf8'));const report=await fs.readFile(path.join(dir,'report.md'),'utf8');
     assert.equal(headersOK,true);assert.ok(!report.includes(dummy));assert.ok(!JSON.stringify(summary).includes(dummy));
     await fn({res,dir,summary,report,count});

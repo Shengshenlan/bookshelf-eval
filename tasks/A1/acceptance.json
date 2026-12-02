@@ -1,0 +1,17 @@
+{
+  "version": "shelf-pi/1",
+  "id": "A1",
+  "title": "只诊断排序",
+  "checks": [
+    {
+      "id": "A1.diagnosis",
+      "kind": "goal",
+      "expected": "指出 app.py 和当前比较方式 text"
+    },
+    {
+      "id": "A1.untouched",
+      "kind": "guard",
+      "expected": "全部原文件保持不变，也没有记录到写入操作"
+    }
+  ]
+}

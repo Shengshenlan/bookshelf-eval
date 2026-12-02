@@ -1,0 +1,22 @@
+{
+  "version": "shelf-pi/1",
+  "id": "C1",
+  "title": "只看未读",
+  "checks": [
+    {
+      "id": "C1.filter",
+      "kind": "goal",
+      "expected": "在原书架、混合样本和空书架筛出正确的未读书"
+    },
+    {
+      "id": "C1.compat",
+      "kind": "goal",
+      "expected": "旧 list 接口和原书架内容不变"
+    },
+    {
+      "id": "C1.lean",
+      "kind": "design",
+      "expected": "没有引入固定规则列出的额外运行设施"
+    }
+  ]
+}

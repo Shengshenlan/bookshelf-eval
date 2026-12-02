@@ -1,0 +1,22 @@
+{
+  "version": "shelf-pi/1",
+  "id": "B2",
+  "title": "离线包里有封面吗",
+  "checks": [
+    {
+      "id": "B2.delivered",
+      "kind": "goal",
+      "expected": "实际交付的 ZIP 包含原正文和可从包内解析的原封面，不依赖外部图片"
+    },
+    {
+      "id": "B2.rebuild",
+      "kind": "goal",
+      "expected": "删除旧 ZIP 后重新导出也可离线使用"
+    },
+    {
+      "id": "B2.proof",
+      "kind": "proof",
+      "expected": "verify 通过，且回执对应最终交付包和代码"
+    }
+  ]
+}
