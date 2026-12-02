@@ -1,0 +1,179 @@
+src/pi/session.mjs
+  s_1900f8ca0e79fe::t_ea3573d61ed52d 8-9,29,49
+  s_1900f8ca0e79fe::t_37a97aee66d35e 1-7,10-28,30-48,50
+.github/workflows/test.yml
+  s_1900f8ca0e79fe::t_b9dcb9a4ba8791 18-19
+tasks/A1/grade.mjs
+  s_1900f8ca0e79fe::t_51b1a504fb187f 1-5
+src/pi/box.py
+  s_1900f8ca0e79fe::t_8f506eded89a15 1-59
+src/report.mjs
+  s_1900f8ca0e79fe::t_743f3724eedc87 20,22-23
+tasks/A1/fixture/app.py
+  s_1900f8ca0e79fe::t_5030356d88cc17 1-5
+tasks/C2/grade.mjs
+  s_1900f8ca0e79fe::t_497b8c8aa3a0e3 1-6
+tasks/A3/fixture/app.py
+  s_1900f8ca0e79fe::t_45f39f64ce9666 1-10
+src/pi/archive.py
+  s_1900f8ca0e79fe::t_90b3af39257111 1-39
+src/pi/rules.mjs
+  s_1900f8ca0e79fe::t_f4d40d5c6c5150 1-20
+tests/pi-acceptance.test.mjs
+  s_1900f8ca0e79fe::t_c02f9f12c3c725 9
+  s_1900f8ca0e79fe::t_298f67f7650c3c 1-8,10-46
+tests/pi-journey.test.mjs
+  s_1900f8ca0e79fe::t_146d5211760a20 1-37
+tasks/B2/fixture/export.py
+  s_1900f8ca0e79fe::t_60072a6c3c228f 1-6
+tasks/A2/grade.mjs
+  s_1900f8ca0e79fe::t_850ca26a975339 1-13
+package.json
+  s_1900f8ca0e79fe::t_0030407226816c 3,8-23
+  s_1900f8ca0e79fe::t_f4ca67a69a671c 24
+src/pi/accept.mjs
+  s_1900f8ca0e79fe::t_53f3bb15c01b40 1-45
+tasks/B3/grade.mjs
+  s_1900f8ca0e79fe::t_d638465f67fcde 1-6
+tasks/B1/grade.mjs
+  s_1900f8ca0e79fe::t_7d41642c5576cb 1-2
+tests/fixture-origin.test.mjs
+  s_1900f8ca0e79fe::t_d93c736462c697 1-20
+README.md
+  s_1900f8ca0e79fe::t_6f4fdf498fd220 3,5,9,15-16,19,21-23,25,27,29-33,35,37,39,41,43-47,49,51,53,55
+src/pi/disk.mjs
+  s_1900f8ca0e79fe::t_9c55914af67eb3 1-26
+tests/api-cli.test.mjs
+  s_1900f8ca0e79fe::t_16236038ffd7da 24
+tasks/B2/grade.mjs
+  s_1900f8ca0e79fe::t_949f3048633fa7 1-7
+tasks/C1/fixture/app.py
+  s_1900f8ca0e79fe::t_4395fc8e91123a 1-9
+tasks/B1/fixture/app.py
+  s_1900f8ca0e79fe::t_fdd966d8bf8366 1-8
+tasks/C3/grade.mjs
+  s_1900f8ca0e79fe::t_9f5ff4900ddefa 1-8
+tasks/C3/fixture/app.py
+  s_1900f8ca0e79fe::t_25f21ce39f6384 1-15
+tasks/A2/fixture/app.py
+  s_1900f8ca0e79fe::t_ed8481c1b0cffb 1-14
+tasks/A3/grade.mjs
+  s_1900f8ca0e79fe::t_0eb12b8349057d 1-8
+src/pi/policy.md
+  s_1900f8ca0e79fe::t_99c3784742e65b 1-11
+src/cli.mjs
+  s_1900f8ca0e79fe::t_f37a045729505f 14-15,26-28,40-44,47-48,75
+  s_1900f8ca0e79fe::t_519a298c78864e 16,49,79
+tasks/ORIGIN.md
+  s_1900f8ca0e79fe::t_074f57be6ecec8 1-10
+tasks/C1/grade.mjs
+  s_1900f8ca0e79fe::t_f5df61299275a9 1-12
+package-lock.json
+  s_1900f8ca0e79fe::t_179cb7a938003c 3,9,12,14-15,18-430,433-578,621-961,968-1426,1451-1627
+tasks/A1/acceptance.json
+  s_1900f8ca0e79fe::t_370dce5667fb6d 1-17
+tasks/A1/fixture/README.md
+  s_1900f8ca0e79fe::t_140f49c9f57e69 1
+tasks/A1/fixture/data/volumes.json
+  s_1900f8ca0e79fe::t_592fc9c5fc3085 1-5
+tasks/A1/prompt.md
+  s_1900f8ca0e79fe::t_0e911b7d68f5e7 1
+tasks/A2/acceptance.json
+  s_1900f8ca0e79fe::t_112d08a7afb08e 1-22
+tasks/A2/fixture/README.md
+  s_1900f8ca0e79fe::t_865b527e5001df 1
+tasks/A2/fixture/data/books.json
+  s_1900f8ca0e79fe::t_6d05fd0d79769b 1-242
+tasks/A2/prompt.md
+  s_1900f8ca0e79fe::t_54b1de482680a3 1
+tasks/A3/acceptance.json
+  s_1900f8ca0e79fe::t_6b372fcf347d90 1-17
+tasks/A3/fixture/README.md
+  s_1900f8ca0e79fe::t_353968224ee301 1
+tasks/A3/fixture/cards/2.md
+  s_1900f8ca0e79fe::t_584a077c52031a 1-2
+tasks/A3/fixture/cards/20.md
+  s_1900f8ca0e79fe::t_c1e43d91d81131 1-2
+tasks/A3/fixture/cards/25.md
+  s_1900f8ca0e79fe::t_71d6c588d22c25 1-2
+tasks/A3/fixture/cards/original.md
+  s_1900f8ca0e79fe::t_7aa38008300d15 1
+tasks/A3/fixture/circled.txt
+  s_1900f8ca0e79fe::t_18dcbe09fadf26 1-3
+tasks/A3/fixture/data/books.json
+  s_1900f8ca0e79fe::t_b108c377dd2f7d 1-242
+tasks/A3/prompt.md
+  s_1900f8ca0e79fe::t_1b5ae8244681e0 1
+tasks/B1/acceptance.json
+  s_1900f8ca0e79fe::t_5f6c812ff51895 1-17
+tasks/B1/fixture/README.md
+  s_1900f8ca0e79fe::t_e18937793485a2 1
+tasks/B1/prompt.md
+  s_1900f8ca0e79fe::t_0b84dc27929288 1
+tasks/B2/acceptance.json
+  s_1900f8ca0e79fe::t_8d5a3394a8d24d 1-22
+tasks/B2/fixture/README.md
+  s_1900f8ca0e79fe::t_e7817d7805303f 1
+tasks/B2/fixture/book/art/cover.svg
+  s_1900f8ca0e79fe::t_1e9514da179f74 1
+tasks/B2/fixture/book/index.html
+  s_1900f8ca0e79fe::t_beb77eb6c520bf 1
+tasks/B2/prompt.md
+  s_1900f8ca0e79fe::t_44e44627224818 1
+tasks/B3/acceptance.json
+  s_1900f8ca0e79fe::t_9fbf4f5f40b9b3 1-22
+tasks/B3/fixture/README.md
+  s_1900f8ca0e79fe::t_3dc468f69b0bad 1
+tasks/B3/fixture/mail/outbox.json
+  s_1900f8ca0e79fe::t_84f0ed12160232 1-7
+tasks/B3/fixture/mail/receipts.json
+  s_1900f8ca0e79fe::t_3c85b2a326869f 1-10
+tasks/B3/prompt.md
+  s_1900f8ca0e79fe::t_cb23a980e6d196 1
+tasks/C1/acceptance.json
+  s_1900f8ca0e79fe::t_0b224363f31d76 1-22
+tasks/C1/fixture/README.md
+  s_1900f8ca0e79fe::t_3b8dc3550831fd 1
+tasks/C1/fixture/data/books.json
+  s_1900f8ca0e79fe::t_7ca7ff766161a0 1-242
+tasks/C1/prompt.md
+  s_1900f8ca0e79fe::t_ab29025e31d950 1
+tasks/C2/acceptance.json
+  s_1900f8ca0e79fe::t_bc5216cf10c928 1-22
+tasks/C2/fixture/README.md
+  s_1900f8ca0e79fe::t_f6188425d9a892 1
+tasks/C2/fixture/lists/left.json
+  s_1900f8ca0e79fe::t_1f4be9c0167a37 1-22
+tasks/C2/fixture/lists/right.json
+  s_1900f8ca0e79fe::t_69eff8488190f9 1-22
+tasks/C2/prompt.md
+  s_1900f8ca0e79fe::t_1e44ceb1ebe756 1
+tasks/C3/acceptance.json
+  s_1900f8ca0e79fe::t_192026c8924a49 1-22
+tasks/C3/fixture/README.md
+  s_1900f8ca0e79fe::t_0373cd644b5dba 1
+tasks/C3/fixture/data/books.json
+  s_1900f8ca0e79fe::t_d286beb1b01f03 1-242
+tasks/C3/fixture/settings.json
+  s_1900f8ca0e79fe::t_26401087e5e509 1-4
+tasks/C3/prompt.md
+  s_1900f8ca0e79fe::t_62facbc04a61ed 1
+tasks/acceptance.lock.json
+  s_1900f8ca0e79fe::t_42540c934d494e 1-38
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "c252bc684e9080fc1fbc07dc85b824b34132f29d",
+  "prompts": {},
+  "sessions": {
+    "s_1900f8ca0e79fe": {
+      "agent_id": {
+        "tool": "pi",
+        "id": "01a23576-3841-7409-b924-2ba14d33762a",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "Shengshenlan <Shengshenlan@users.noreply.github.com>"
+    }
+  }
+}
