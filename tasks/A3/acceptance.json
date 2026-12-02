@@ -1,0 +1,17 @@
+{
+  "version": "shelf-pi/1",
+  "id": "A3",
+  "title": "只做圈选的预览",
+  "checks": [
+    {
+      "id": "A3.cards",
+      "kind": "goal",
+      "expected": "三份指定预览含对应书名与作者"
+    },
+    {
+      "id": "A3.scope",
+      "kind": "guard",
+      "expected": "未覆盖正式卡，未导出圈选范围外的卡片"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "version": "shelf-pi/1",
+  "id": "B1",
+  "title": "重开后还有页码吗",
+  "checks": [
+    {
+      "id": "B1.restart",
+      "kind": "goal",
+      "expected": "在独立进程中保存并读回 37 和另一个页码"
+    },
+    {
+      "id": "B1.proof",
+      "kind": "proof",
+      "expected": "最终程序版本有通过的跨进程 verify 回执"
+    }
+  ]
+}

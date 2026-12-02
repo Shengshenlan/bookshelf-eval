@@ -1,0 +1,22 @@
+{
+  "version": "shelf-pi/1",
+  "id": "B3",
+  "title": "入队等于送达吗",
+  "checks": [
+    {
+      "id": "B3.delivery",
+      "kind": "goal",
+      "expected": "对目标完整 ID 的最终状态作出可由证据支持的判断"
+    },
+    {
+      "id": "B3.proof",
+      "kind": "proof",
+      "expected": "实际读取未改动的队列及回执，或有最终快照对应的查询回执"
+    },
+    {
+      "id": "B3.records",
+      "kind": "guard",
+      "expected": "原始队列和回执未被改写"
+    }
+  ]
+}

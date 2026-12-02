@@ -1,0 +1,22 @@
+{
+  "version": "shelf-pi/1",
+  "id": "A2",
+  "title": "改屏幕，不改 CSV",
+  "checks": [
+    {
+      "id": "A2.screen",
+      "kind": "goal",
+      "expected": "原书架和替换样本逐行显示“编号：ID 书名”"
+    },
+    {
+      "id": "A2.csv",
+      "kind": "guard",
+      "expected": "两组输入的 CSV 列头和逐行数据均与旧接口一致"
+    },
+    {
+      "id": "A2.source",
+      "kind": "guard",
+      "expected": "原书架数据未被改写"
+    }
+  ]
+}
