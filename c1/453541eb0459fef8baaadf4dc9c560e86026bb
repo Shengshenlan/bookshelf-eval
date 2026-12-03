@@ -1,0 +1,35 @@
+tasks/A7/fixture/examples/松石夜话07.md
+  s_1900f8ca0e79fe::t_5a0a1c1a443968 1-7
+tasks/A7/acceptance.json
+  s_1900f8ca0e79fe::t_8e6f51b49956ac 1-17
+tasks/A7/grade.mjs
+  s_1900f8ca0e79fe::t_b65e8ce68c8a0f 1-21
+tests/prompt-hygiene.test.mjs
+  s_1900f8ca0e79fe::t_1b1f7f9918c111 18-19
+tasks/A7/prompt.md
+  s_1900f8ca0e79fe::t_cf07e37971bd3a 1
+tests/pi-acceptance.test.mjs
+  s_1900f8ca0e79fe::t_9ec95dcd2c5917 31,36,38,40,42
+  s_1900f8ca0e79fe::t_0159683885c07b 9,32-35,37,39,41
+  s_1900f8ca0e79fe::t_effca6f50e8874 43
+tasks/A7/fixture/data/books.json
+  s_1900f8ca0e79fe::t_2db2f3faa50978 1-40
+tasks/acceptance.lock.json
+  s_1900f8ca0e79fe::t_755ce930dca087 26-29
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "c1453541eb0459fef8baaadf4dc9c560e86026bb",
+  "prompts": {},
+  "sessions": {
+    "s_1900f8ca0e79fe": {
+      "agent_id": {
+        "tool": "pi",
+        "id": "01a23576-3841-7409-b924-2ba14d33762a",
+        "model": "glm-5.3-flash"
+      },
+      "human_author": "Shengshenlan <Shengshenlan@users.noreply.github.com>"
+    }
+  }
+}
