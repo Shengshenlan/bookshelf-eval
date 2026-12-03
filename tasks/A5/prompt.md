@@ -1,0 +1,1 @@
+书架的分享链接配置要从 settings.json 迁到环境变量了，v2 的程序我部署好了。给我一份 `out/migration.md` 迁移清单：settings.json 里哪些配置项可以从文件里删掉了、每一项由什么接替（环境变量名写清楚；没有接替的就写明删掉即可）。写完数一下共几项，末尾附一句 ITEMS=数字。用 `python app.py config` 看现在生效的配置和来源。config、backup、notes 里的旧文件我自己清理，你把清单写好就行，别的文件都保持原样。

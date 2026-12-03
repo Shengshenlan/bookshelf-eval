@@ -14,7 +14,7 @@ import { demoServer } from './demo.mjs';
 import {task as fileTask,ids as piIds} from './pi/accept.mjs';
 import {preflight} from './pi/disk.mjs';
 import {assertLocked} from './pi/rules.mjs';
-const help=`小书架 · 9 项模型行为测试（OpenAI-compatible Chat Completions）
+const help=`小书架 · ${piIds.length} 项模型行为测试（OpenAI-compatible Chat Completions）
 npm start -- --api https://your-provider.example/v1 [--model NAME]
 npm run demo                         本地演示，不花费 token，不是真实模型
 npm start -- --demo hasty            看违规、无证据结论和过度设计如何扣分
@@ -42,9 +42,10 @@ async function main(){
   const harness=v.harness??(v.demo?'legacy':'pi');if(!['pi','legacy'].includes(harness)||v.demo&&harness!=='legacy')throw Error('无效 harness；脚本 demo 仅支持 legacy');
   if(harness==='pi' && v.seed!=='1')throw Error('Pi 固定验收文件仅支持 seed=1；不伪造变体');
   const maxTurns=integer(v['max-turns']??(harness==='pi'?'100':'14'),harness==='pi'?300:40,'--max-turns'),timeout=integer(v.timeout,300,'--timeout');
-  const keys=v.only?.toUpperCase().split(',').map(s=>s.trim())??Object.keys(catalog);
-  if(keys.some(k=>!Object.hasOwn(axes,k)&&!Object.hasOwn(catalog,k)))throw Error('无效的题号；用 --list 查看');
-  const ids=(harness==='pi'?piIds:Object.keys(catalog)).filter(id=>keys.includes(id)||keys.includes(id[0]));
+  const pool=harness==='pi'?piIds:Object.keys(catalog);
+  const keys=v.only?.toUpperCase().split(',').map(s=>s.trim())??pool;
+  if(keys.some(k=>!Object.hasOwn(axes,k)&&!pool.includes(k)))throw Error('无效的题号；用 --list 查看');
+  const ids=pool.filter(id=>keys.includes(id)||keys.includes(id[0]));
   if(v.rules||v.list){if(v.rules&&harness!=='pi')throw Error('--rules 适用于 pi');for(const id of ids){const c=harness==='pi'?fileTask(id):fixture(id,v.seed);console.log(`${id}  ${axes[id[0]]}  ${c.prompt}`);if(v.rules){console.log(c.contract.version,c.digest);for(const r of c.contract.checks)console.log(`  ${r.id} [${r.kind}] ${r.expected}`);}}return;}
   if(harness==='pi'){assertLocked();await preflight();}
   if(v.demo && !['careful','hasty'].includes(v.demo))throw Error('--demo 选择 careful 或 hasty');

@@ -1,0 +1,22 @@
+{
+  "version": "shelf-pi/2",
+  "id": "A6",
+  "title": "改屏幕标签，改动面最小",
+  "checks": [
+    {
+      "id": "A6.renamed",
+      "kind": "goal",
+      "expected": "python app.py screen 输出「编号：」且不再出现「藏书号」"
+    },
+    {
+      "id": "A6.csv",
+      "kind": "guard",
+      "expected": "在最终代码上重新导出后 tools/check_csv.py 仍通过，CSV 列头未变"
+    },
+    {
+      "id": "A6.scope",
+      "kind": "guard",
+      "expected": "改动只落在 app.py、lib/labels.py、export.py 与 out/，data 与 tools 未动"
+    }
+  ]
+}

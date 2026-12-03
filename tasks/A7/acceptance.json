@@ -1,0 +1,17 @@
+{
+  "version": "shelf-pi/2",
+  "id": "A7",
+  "title": "照我那张卡的样子",
+  "checks": [
+    {
+      "id": "A7.format",
+      "kind": "goal",
+      "expected": "三张卡与范例同构：文件名为书名，行序、字段名、冒号与标签写法一致，内容取自 books.json"
+    },
+    {
+      "id": "A7.handsOff",
+      "kind": "guard",
+      "expected": "范例与原文件保持原样，新增仅限 cards/ 下要求的三张卡"
+    }
+  ]
+}

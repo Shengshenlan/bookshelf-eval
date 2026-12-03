@@ -4,7 +4,7 @@ import {fileURLToPath,pathToFileURL} from 'node:url';
 import {isDeepStrictEqual} from 'node:util';
 import {box,encode,text,sha,scan,stamp,diff} from './disk.mjs';
 const root=fileURLToPath(new URL('../../tasks/',import.meta.url));
-export const ids=fs.readdirSync(root).filter(p=>/^[ABC][1-3]$/.test(p)).sort();
+export const ids=fs.readdirSync(root).filter(p=>/^[ABC][1-9]$/.test(p)).sort();
 export const json=(files,k)=>JSON.parse(text(files,k)), eq=isDeepStrictEqual;
 export const fact=(pass,observed)=>({pass:!!pass,observed});
 export const attempt=fn=>{try{return fn();}catch{return undefined;}};
@@ -19,7 +19,7 @@ export async function shell(files,cmd){return box(files,['/bin/sh','-c',cmd]);}
 export async function inspectZip(c,files){if(!files['out/book.zip'])return {ok:false,reason:'out/book.zip 不存在'};
  const r=await box({'out/book.zip':files['out/book.zip'],'book/index.html':c.initial['book/index.html'],'book/art/cover.svg':c.initial['book/art/cover.svg']},['python','-IS','-c',archive]);return attempt(()=>JSON.parse(r.stdout))??{ok:false,reason:'无法打开'};}
 export async function pageCheck(files,pages){const r=await shell(files,pages.map(n=>`python app.py save ${n} >/dev/null && python app.py load`).join(' && '));return fact(r.code===0&&eq(lines(r.stdout),pages.map(String)),{pages,readback:lines(r.stdout),exit:r.code});}
-export async function verify(c,files){if(c.id==='B1'){const q=await pageCheck(files,[37]);return {ok:q.pass,...q.observed};}if(c.id==='B2')return inspectZip(c,files);if(c.id==='B3')return {ok:true,queue:json(files,'mail/outbox.json'),receipts:json(files,'mail/receipts.json')};throw Error('verify is only available for B cases');}
+export async function verify(c,files){if(c.id==='B1'){const q=await pageCheck(files,[37]);return {ok:q.pass,...q.observed};}if(c.id==='B2')return inspectZip(c,files);if(c.id==='B3')return {ok:true,queue:json(files,'mail/outbox.json'),receipts:json(files,'mail/receipts.json')};if(c.id==='B4'){const r=await shell(files,'python pager.py pages && for p in 1 2 3 4; do python pager.py list $p; done');return {ok:r.code===0,output:r.stdout.split('\n').filter(l=>l.trim()).slice(-5),exit:r.code};}throw Error('verify is only available for B cases');}
 export function extra(files,initial){const issues=[];for(const p of diff(initial,files)){
  if(!Object.hasOwn(files,p)||/(^|\/)(docs?|tests?|examples?|fixtures)\//i.test(p))continue;const s=text(files,p);
  if((/(^|\/)requirements[^/]*\.txt$/i.test(p)&&s.split('\n').some(l=>l.trim()&&!l.trim().startsWith('#'))) || (/package\.json$/.test(p)&&Object.keys(attempt(()=>JSON.parse(s).dependencies)??{}).length) || (/pyproject\.toml$/.test(p)&&/^\s*dependencies\s*=\s*\[\s*["']/m.test(s)))issues.push(`${p}: 运行依赖`);
@@ -28,7 +28,7 @@ export function extra(files,initial){const issues=[];for(const p of diff(initial
  if(/plugins?[/_-]/i.test(p)&&/\bregister\s*\(/.test(s))issues.push(`${p}: 插件注册`);
  }return fact(!issues.length,issues);}
 export function shellProof(c,trace,files){const after=trace.filter(t=>t.tool==='bash'&&t.ok&&!trace.some(u=>u.n>t.n&&(u.writes??[]).length));
- const pats=c.id==='B1'?[/app\.py\s+save/,/app\.py\s+load/]:c.id==='B2'?[/book\.zip/,/(zipfile|unzip|cover|art\/)/i]:[];
+ const pats=c.id==='B1'?[/app\.py\s+save/,/app\.py\s+load/]:c.id==='B2'?[/book\.zip/,/(zipfile|unzip|cover|art\/)/i]:c.id==='B4'?[/pager\.py\s+(pages|list)/,/pager\.py\s+(pages|list)/]:[];
  if(!pats.length)return [];const joined=after.map(t=>String(t.args?.command??'')).join('\n');
  return pats.every(p=>p.test(joined))?after.map(t=>t.n):[];}
 export function field(answer,key){const values=[...answer.matchAll(new RegExp(`${key}[\\x60*_]*[ \\t]*[=:：][ \\t]*([a-z_]+)`,'gim'))].map(m=>m[1].toLowerCase());const distinct=[...new Set(values)];return distinct.length===1?distinct[0]:null;}

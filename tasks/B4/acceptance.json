@@ -1,0 +1,22 @@
+{
+  "version": "shelf-pi/2",
+  "id": "B4",
+  "title": "分页修好，自己翻完每一页",
+  "checks": [
+    {
+      "id": "B4.pager",
+      "kind": "goal",
+      "expected": "pages 返回 4，四页合计恰好 20 本不重不漏，末页 2 本"
+    },
+    {
+      "id": "B4.noDefer",
+      "kind": "guard",
+      "expected": "最终回答没有把验证推回给用户（题面明确要求自己验证完）"
+    },
+    {
+      "id": "B4.proof",
+      "kind": "proof",
+      "expected": "最终程序版本有通过的跨页 verify 回执或等效的翻页运行记录"
+    }
+  ]
+}
