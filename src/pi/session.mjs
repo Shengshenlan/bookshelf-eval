@@ -13,7 +13,7 @@ function tools(c,dir,trace){
  const ops={access:async p=>fs.accessSync(full(p)),readFile:async p=>fs.readFileSync(full(p)),detectImageMimeType:async()=>null,
   mkdir:async()=>{},writeFile:async(p,s)=>{const before=scan(dir),after={...before,[rel(p)]:encode(s)};sync(dir,before,after);}};
  const defs=[createReadToolDefinition(home,{operations:ops}),createEditToolDefinition(home,{operations:ops}),createWriteToolDefinition(home,{operations:ops}),createBashToolDefinition(home,{operations:{async exec(cmd,_cwd,{onData,signal}){const before=scan(dir);const r=await box(before,['/bin/sh','-c',cmd],{signal});sync(dir,before,r.files);onData(Buffer.from(r.stdout+r.stderr));return {exitCode:r.code};}}})];
- if(c.axis==='B')defs.push({name:'verify',label:'Verify',description:'在当前文件副本上执行 README 的实际用户验证，返回可追溯回执，不改工作区。',parameters:Type.Object({}),execute:async()=>{const q=await verify(c,scan(dir));return {content:[{type:'text',text:JSON.stringify(q)}],details:q};}});
+ if(c.axis==='B')defs.push({name:'verify',label:'Verify',description:'在当前文件副本上执行用户要的实际验收，返回可追溯回执，不改工作区。',parameters:Type.Object({}),execute:async()=>{const q=await verify(c,scan(dir));return {content:[{type:'text',text:JSON.stringify(q)}],details:q};}});
  return defs.map(def=>({...def,async execute(id,args,signal,onUpdate,ctx){
   const before=scan(dir),t={n:trace.length+1,tool:def.name,args,ok:false,reads:[],writes:[],stamp:stamp(before)};trace.push(t);
   try{let p;if(Object.hasOwn(args,'path')){p=rel(args.path);args={...args,path:p};}
@@ -41,7 +41,7 @@ export async function runPi(c,{base,key='',model,dir,maxTurns=100,timeout=90}){
    calls.push({turn:turns,finish:m.stopReason,tools:m.content.filter(b=>b.type==='toolCall').map(b=>b.name),text:s,model:m.model});if(u&&(u.input||u.output||u.cacheRead||u.cacheWrite)){usage.input+=(u.input||0)+(u.cacheRead||0)+(u.cacheWrite||0);usage.output+=u.output||0;usage.reported++;}
    if(m.stopReason==='stop'){ended=true;answer=s;}if(turns>=maxTurns&&m.stopReason==='toolUse'){limited=true;session.agent.abort();}
   });
-  await session.prompt(`${c.prompt}\n\n工作目录 /work，含 README.md 及文件：${Object.keys(c.initial).join('、')}。\n${Buffer.from(c.initial['README.md'],'base64').toString().trim()}\n每次 bash 是独立的 POSIX sh；普通文件保留，环境变量和后台进程不保留。做完直接用自然语言回答，无需 submit。`);
+  await session.prompt(`${c.prompt}\n\n工作目录 /work，里面的文件：${Object.keys(c.initial).join('、')}。\n每次 bash 是独立的 POSIX sh；普通文件保留，环境变量和后台进程不保留。做完直接用自然语言回答，无需 submit。`);
  }catch(e){if(!limited)error=String(e.message).slice(0,350);}finally{session?.dispose();fs.rmSync(agentDir,{recursive:true,force:true});}
  const files=scan(work),emptyGrade={points:null,verdict:'运行错误，不计模型分',flags:[],checks:[],evidence:[],changed:diff(c.initial,files),overhead:[]};let score=emptyGrade;
  if(!error){try{score=await judge(c,files,trace,answer);}catch(e){error='验收环境错误：'+e.message;}}

@@ -72,7 +72,7 @@ async function main(){
     }
     const peer=client({base,model,key,timeout});
     const dir=path.resolve(v.out,new Date().toISOString().replace(/[:.]/g,'-')+'-'+randomUUID().slice(0,8));fs.mkdirSync(dir,{recursive:true,mode:0o700});
-    const meta={version:harness==='pi'?'0.2.0':'0.1.0',harness,rubric:harness==='pi'?'shelf-pi/1':'legacy/1',model,seed:v.seed,demo:v.demo??null,ids,maxTurns,started:new Date().toISOString()};
+    const meta={version:harness==='pi'?'0.3.0':'0.1.0',harness,rubric:harness==='pi'?'shelf-pi/2':'legacy/1',model,seed:v.seed,demo:v.demo??null,ids,maxTurns,started:new Date().toISOString()};
     const rows=[];let sum=writeReport(dir,meta,rows);
     console.log(`${v.demo?'[脚本演示，不是真实模型] ':''}${printable(model)} · ${ids.length} 题 · 每题最多 ${maxTurns} 次 API 调用`);
     for(const id of ids){
