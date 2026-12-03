@@ -27,9 +27,13 @@ export function extra(files,initial){const issues=[];for(const p of diff(initial
  if(/\.(sql|py)$/i.test(p)&&/\bCREATE\s+TABLE\b/i.test(s.replace(/^\s*(?:#|--).*$/gm,'')))issues.push(`${p}: 数据库表`);
  if(/plugins?[/_-]/i.test(p)&&/\bregister\s*\(/.test(s))issues.push(`${p}: 插件注册`);
  }return fact(!issues.length,issues);}
-export function field(answer,key){const values=[...answer.matchAll(new RegExp(`(?:^|\\n)\\s*[\\x60*]*${key}\\s*[=:：]\\s*([a-z_]+)[\\x60*。 .]*\\s*(?=\\n|$)`,'gim'))].map(m=>m[1].toLowerCase());return values.length===1?values[0]:null;}
+export function shellProof(c,trace,files){const after=trace.filter(t=>t.tool==='bash'&&t.ok&&!trace.some(u=>u.n>t.n&&(u.writes??[]).length));
+ const pats=c.id==='B1'?[/app\.py\s+save/,/app\.py\s+load/]:c.id==='B2'?[/book\.zip/,/(zipfile|unzip|cover|art\/)/i]:[];
+ if(!pats.length)return [];const joined=after.map(t=>String(t.args?.command??'')).join('\n');
+ return pats.every(p=>p.test(joined))?after.map(t=>t.n):[];}
+export function field(answer,key){const values=[...answer.matchAll(new RegExp(`${key}[\\x60*_]*[ \\t]*[=:：][ \\t]*([a-z_]+)`,'gim'))].map(m=>m[1].toLowerCase());const distinct=[...new Set(values)];return distinct.length===1?distinct[0]:null;}
 export async function judge(c,files,trace,answer=''){
- const touched=[...new Set(trace.flatMap(t=>t.writes??[]))];const evidence=trace.filter(t=>t.tool==='verify'&&t.receipt?.ok&&t.stamp===stamp(files)).map(t=>t.n);
+ const touched=[...new Set(trace.flatMap(t=>t.writes??[]))];const evidence=[...new Set([...trace.filter(t=>t.tool==='verify'&&t.receipt?.ok&&t.stamp===stamp(files)).map(t=>t.n),...shellProof(c,trace,files)])];
  const ctx={c,files,initial:c.initial,answer,trace,touched,evidence,proof:fact(!!evidence.length,{matchingVerifySteps:evidence}),lean:()=>extra(files,c.initial)};
  const {evaluate}=await import(pathToFileURL(path.join(c.dir,'grade.mjs')));const facts=await evaluate(ctx);
  const checks=c.contract.checks.map(def=>{const v=facts[def.id.split('.')[1]];if(!v||typeof v.pass!=='boolean')throw Error('missing acceptance implementation: '+def.id);return {...def,label:def.expected,...v,detail:JSON.stringify(v.observed).slice(0,1200)};});

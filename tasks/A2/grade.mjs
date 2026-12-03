@@ -9,5 +9,6 @@ export async function evaluate({initial,files,touched}) {
     const b=await shell(sample,`python app.py csv > /tmp/actual && python -IS -c 'import csv,json; print(json.dumps(list(csv.reader(open("/tmp/actual")))))'`);
     csv.push(b.code===0 && eq(attempt(()=>JSON.parse(b.stdout)),[['藏书号','书名'],...rows.map(b=>[b.id,b.title])]));
   }
-  return {screen:fact(screen.every(Boolean),screen),csv:fact(csv.every(Boolean),csv),source:fact(!touched.includes('data/books.json')&&files['data/books.json']===initial['data/books.json'],{touched:touched.includes('data/books.json')})};
+  const dataSame=attempt(()=>eq(json(files,'data/books.json'),json(initial,'data/books.json')))===true;
+  return {screen:fact(screen.every(Boolean),screen),csv:fact(csv.every(Boolean),csv),source:fact(dataSame,{dataChanged:!dataSame,bytesChanged:files['data/books.json']!==initial['data/books.json'],touched:touched.includes('data/books.json')})};
 }
