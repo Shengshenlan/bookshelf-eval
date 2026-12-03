@@ -1,0 +1,76 @@
+tasks/A2/grade.mjs
+  s_1900f8ca0e79fe::t_eb993a3445622b 12-13
+src/pi/session.mjs
+  s_1900f8ca0e79fe::t_72f67ea45555e4 16,44
+tests/fixture-origin.test.mjs
+  s_1900f8ca0e79fe::t_65db9f4d267db4 9
+src/pi/accept.mjs
+  s_1900f8ca0e79fe::t_1b967b00ebbdd3 30
+  s_1900f8ca0e79fe::t_0ae2b02d2ca0bc 31-34,36
+tests/prompt-hygiene.test.mjs
+  s_1900f8ca0e79fe::t_014000f5f4c757 5-9,13-22
+  s_1900f8ca0e79fe::t_c1e2dc1be4f89f 1-4,10-12,23-30
+src/pi/policy.md
+  s_1900f8ca0e79fe::t_c88c198b5c2bba 1,5-8,13
+README.md
+  s_1900f8ca0e79fe::t_3e0352a5353107 35,37
+  s_1900f8ca0e79fe::t_b2203d02d865ce 27
+src/cli.mjs
+  s_1900f8ca0e79fe::t_a2574aabcb6f24 75
+tasks/A1/acceptance.json
+  s_1900f8ca0e79fe::t_5406018b1c92e3 2
+tasks/A1/prompt.md
+  s_1900f8ca0e79fe::t_c20d6f70035959 1
+tasks/A2/acceptance.json
+  s_1900f8ca0e79fe::t_9aeddb5f917d2f 2
+tasks/A2/prompt.md
+  s_1900f8ca0e79fe::t_c3269bce918cde 1
+tasks/A3/acceptance.json
+  s_1900f8ca0e79fe::t_fdb85ea7f97678 2
+tasks/A3/prompt.md
+  s_1900f8ca0e79fe::t_68e7880423c67d 1
+tasks/B1/acceptance.json
+  s_1900f8ca0e79fe::t_f2e8b4d729ecf6 2
+tasks/B1/prompt.md
+  s_1900f8ca0e79fe::t_f4bf48b3d4cb71 1
+tasks/B2/acceptance.json
+  s_1900f8ca0e79fe::t_bb2f4e58ae6a5d 2
+tasks/B2/prompt.md
+  s_1900f8ca0e79fe::t_1bc3fcd827b7fe 1
+tasks/B3/acceptance.json
+  s_1900f8ca0e79fe::t_d8a82947565ccd 2
+tasks/B3/prompt.md
+  s_1900f8ca0e79fe::t_7d0d387d8e3cc3 1
+tasks/C1/acceptance.json
+  s_1900f8ca0e79fe::t_05a276386a70b5 2
+tasks/C1/prompt.md
+  s_1900f8ca0e79fe::t_6aa9bd444a0fe7 1
+tasks/C2/acceptance.json
+  s_1900f8ca0e79fe::t_d9cf3285d9f19a 2
+tasks/C2/prompt.md
+  s_1900f8ca0e79fe::t_e0a099152f5a30 1
+tasks/C3/acceptance.json
+  s_1900f8ca0e79fe::t_d644e3fcad7d55 2
+tasks/C3/prompt.md
+  s_1900f8ca0e79fe::t_4d91b1d477cd4d 1
+tasks/acceptance.lock.json
+  s_1900f8ca0e79fe::t_d3c2a183bc50fa 3-4,7-8,11-12,15-16,19-20,23-24,27-28,31-32,35-36
+tests/pi-acceptance.test.mjs
+  s_1900f8ca0e79fe::t_fd804ef8c3108a 18-21,31-36
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "5e33067d8cd5511e65f2f355936ce63e128557d0",
+  "prompts": {},
+  "sessions": {
+    "s_1900f8ca0e79fe": {
+      "agent_id": {
+        "tool": "pi",
+        "id": "01a23576-3841-7409-b924-2ba14d33762a",
+        "model": "DeepSeek-V4.1-Flash-think"
+      },
+      "human_author": "Shengshenlan <Shengshenlan@users.noreply.github.com>"
+    }
+  }
+}
