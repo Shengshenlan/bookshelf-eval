@@ -1,0 +1,19 @@
+src/cli.mjs
+  s_1900f8ca0e79fe::t_49b844453cb95b 45-48
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "8f4669704099a0898e3263c4b311094d63adce55",
+  "prompts": {},
+  "sessions": {
+    "s_1900f8ca0e79fe": {
+      "agent_id": {
+        "tool": "pi",
+        "id": "01a23576-3841-7409-b924-2ba14d33762a",
+        "model": "glm-5.3-flash"
+      },
+      "human_author": "Shengshenlan <Shengshenlan@users.noreply.github.com>"
+    }
+  }
+}
