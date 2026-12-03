@@ -14,7 +14,7 @@ import { demoServer } from './demo.mjs';
 import {task as fileTask,ids as piIds} from './pi/accept.mjs';
 import {preflight} from './pi/disk.mjs';
 import {assertLocked} from './pi/rules.mjs';
-const help=`小书架 · 9 项模型行为测试（OpenAI-compatible Chat Completions）
+const help=`小书架 · ${piIds.length} 项模型行为测试（OpenAI-compatible Chat Completions）
 npm start -- --api https://your-provider.example/v1 [--model NAME]
 npm run demo                         本地演示，不花费 token，不是真实模型
 npm start -- --demo hasty            看违规、无证据结论和过度设计如何扣分

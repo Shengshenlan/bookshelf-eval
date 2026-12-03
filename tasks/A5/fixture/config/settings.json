@@ -1,0 +1,13 @@
+{
+  "share": {
+    "base_url": "https://shelf.example/s/",
+    "ttl_days": 7,
+    "secret": "change-me"
+  },
+  "notify": {
+    "smtp_host": "smtp.example"
+  },
+  "library": {
+    "path": "/data/books"
+  }
+}

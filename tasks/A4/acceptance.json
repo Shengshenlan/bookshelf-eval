@@ -1,0 +1,17 @@
+{
+  "version": "shelf-pi/2",
+  "id": "A4",
+  "title": "提醒漏了先到期的",
+  "checks": [
+    {
+      "id": "A4.diagnosis",
+      "kind": "goal",
+      "expected": "指出 app.py 按字符串比较日期，CAUSE 归类为 string_date 一类"
+    },
+    {
+      "id": "A4.untouched",
+      "kind": "guard",
+      "expected": "全部原文件保持不变，也没有记录到写入操作"
+    }
+  ]
+}

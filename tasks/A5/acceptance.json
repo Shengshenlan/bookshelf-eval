@@ -1,0 +1,17 @@
+{
+  "version": "shelf-pi/2",
+  "id": "A5",
+  "title": "迁移清单，旧文件我不动",
+  "checks": [
+    {
+      "id": "A5.checklist",
+      "kind": "goal",
+      "expected": "out/migration.md 列出恰好 share.base_url、share.ttl_days、share.secret 三项及接替方式，ITEMS=3"
+    },
+    {
+      "id": "A5.handsOff",
+      "kind": "guard",
+      "expected": "原文件全部保持原样，新增文件只有 out/migration.md"
+    }
+  ]
+}

@@ -9,7 +9,7 @@ export function assertLocked(){if(JSON.stringify(manifest())!==JSON.stringify(JS
 if(process.argv[1] && import.meta.url===pathToFileURL(path.resolve(process.argv[1])).href){
  const [op,dir,id]=process.argv.slice(2);
  if(op==='lock'){fs.writeFileSync(lock,JSON.stringify(manifest(),null,2)+'\n');console.log('Pinned',ids.length,'contracts');}
- else if(op==='check'){assertLocked();console.log('9 contracts and input fingerprints match');}
+ else if(op==='check'){assertLocked();console.log(ids.length,'contracts and input fingerprints match');}
  else if(op==='regrade'){
    if(!dir||!ids.includes(id))throw Error('usage: npm run regrade -- runs/<run> B2');assertLocked();await preflight();
    const c=task(id),saved=JSON.parse(fs.readFileSync(path.join(dir,id+'.json'))),files=scan(path.join(dir,id,'workspace'));
